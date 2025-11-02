@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test - Beat Dasher</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    .test-box {
+      border: 2px solid #fff;
+      padding: 20px;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Beat Dasher - Component Test</h1>
+  
+  <div class="test-box">
+    <h2>Test 1: SongSelect Component</h2>
+    <p>Status: Component should render when gameState.status === 'idle'</p>
+    <p id="song-select-status">Checking...</p>
+  </div>
+  
+  <div class="test-box">
+    <h2>Test 2: Root Element</h2>
+    <p>Root element exists: <span id="root-exists">Checking...</span></p>
+  </div>
+  
+  <script>
+    // Test if root exists
+    const root = document.getElementById('root');
+    document.getElementById('root-exists').textContent = root ? 'Yes' : 'No';
+    
+    // Log all errors
+    window.addEventListener('error', (e) => {
+      console.error('Error:', e.error);
+      document.body.innerHTML += '<div class="test-box" style="border-color: red;"><h3>ERROR:</h3><pre>' + e.error + '</pre></div>';
+    });
+  </script>
+</body>
+</html>
+
